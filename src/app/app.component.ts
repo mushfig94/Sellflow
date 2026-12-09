@@ -1,18 +1,17 @@
-import { Component, OnInit } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { AfterViewInit, Component } from '@angular/core';
 import { initFlowbite } from 'flowbite';
-import {ShoesComponent} from './layout/features-mock/products/shoes/pages/shoes.component';
+import { MainLayoutComponent } from './core/layout/main-layout/main-layout';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, ShoesComponent],
+  imports: [MainLayoutComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
-export class AppComponent implements OnInit {
+export class AppComponent implements AfterViewInit {
   title = 'sellflow';
 
-  ngOnInit(): void {
+  ngAfterViewInit(): void {
     initFlowbite();
   }
 }

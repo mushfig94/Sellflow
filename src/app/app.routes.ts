@@ -1,10 +1,14 @@
 import { Routes } from '@angular/router';
-import {LayoutComponent} from './layout/layout';
+import { ShoesComponent } from './features-mock/products/shoes/pages/shoes.component';
 
 export const routes: Routes = [
   {
     path: '',
-    component: LayoutComponent,
-    children: []
-  }
+    pathMatch: 'full',
+    redirectTo: 'products/shoes'
+  },
+  // {
+  //   path: 'products/shoes',
+  //   component: ShoesComponent
+  // }
 ];
