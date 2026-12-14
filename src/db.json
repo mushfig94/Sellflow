@@ -1,0 +1,145 @@
+{
+  "products": {
+    "shoes": [
+      {
+        "id": 1,
+        "name": "Coding Workspace",
+        "price": 29.0,
+        "currency": "AZN",
+        "imageUrl": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500"
+      },
+      {
+        "id": 2,
+        "name": "Programming Laptop",
+        "price": 35.0,
+        "currency": "AZN",
+        "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=500"
+      },
+      {
+        "id": 3,
+        "name": "Developer Desk",
+        "price": 42.0,
+        "currency": "AZN",
+        "imageUrl": "https://images.unsplash.com/photo-1496171367470-9ed9a91ea931?w=500"
+      },
+      {
+        "id": 4,
+        "name": "Software Development",
+        "price": 55.0,
+        "currency": "AZN",
+        "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=500"
+      },
+      {
+        "id": 5,
+        "name": "Code Editor",
+        "price": 49.0,
+        "currency": "AZN",
+        "imageUrl": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=500"
+      },
+      {
+        "id": 6,
+        "name": "Developer Workspace",
+        "price": 39.0,
+        "currency": "AZN",
+        "imageUrl": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500"
+      },
+      {
+        "id": 7,
+        "name": "Computer Programming",
+        "price": 59.0,
+        "currency": "AZN",
+        "imageUrl": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=500"
+      },
+      {
+        "id": 8,
+        "name": "Web Development",
+        "price": 45.0,
+        "currency": "AZN",
+        "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500"
+      },
+      {
+        "id": 9,
+        "name": "Programming Setup",
+        "price": 65.0,
+        "currency": "AZN",
+        "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=500"
+      },
+      {
+        "id": 10,
+        "name": "Technology Workspace",
+        "price": 32.0,
+        "currency": "AZN",
+        "imageUrl": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500"
+      },
+      {
+        "id": 11,
+        "name": "Code and Coffee",
+        "price": 28.0,
+        "currency": "AZN",
+        "imageUrl": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500"
+      },
+      {
+        "id": 12,
+        "name": "Frontend Development",
+        "price": 52.0,
+        "currency": "AZN",
+        "imageUrl": "https://images.unsplash.com/photo-1550439062-609e1531270e?w=500"
+      },
+      {
+        "id": 13,
+        "name": "Digital Technology",
+        "price": 38.0,
+        "currency": "AZN",
+        "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=500"
+      },
+      {
+        "id": 14,
+        "name": "Computer Science",
+        "price": 44.0,
+        "currency": "AZN",
+        "imageUrl": "https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=500"
+      },
+      {
+        "id": 15,
+        "name": "Software Engineer",
+        "price": 60.0,
+        "currency": "AZN",
+        "imageUrl": "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=500"
+      }
+    ],
+    "shirts": [
+      {
+        "id": 1,
+        "name": "Basic T-Shirt",
+        "price": 29.99,
+        "currency": "AZN",
+        "variants": [
+          {
+            "id": 1,
+            "name": "White-shirt",
+            "color": "White",
+            "colorHex": "#FFFFFF",
+            "image": "assets/images/shirts/white.png",
+            "sizes": [
+              { "size": "S", "stock": 10 },
+              { "size": "M", "stock": 15 },
+              { "size": "L", "stock": 8 }
+            ]
+          },
+          {
+            "id": 2,
+            "name": "Black-shirt",
+            "color": "Black",
+            "colorHex": "#171717",
+            "image": "assets/images/shirts/white.png",
+            "sizes": [
+              { "size": "S", "stock": 5 },
+              { "size": "M", "stock": 12 },
+              { "size": "L", "stock": 6 }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
