@@ -1,7 +1,6 @@
-<section class="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+<section class="mx-auto w-full max-w-8xl px-4 py-8 sm:px-6 lg:px-8">
   <header class="mb-8">
     <p class="text-sm font-semibold uppercase tracking-[0.18em] text-indigo-600">Kolleksiya</p>
-    <h1 class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Ayaqqabılar</h1>
     <p class="mt-2 text-gray-500">Gündəlik rahatlıq və zövqlü seçimlər.</p>
   </header>
 
@@ -28,10 +27,59 @@
               <h2 class="truncate text-base font-semibold text-gray-900">{{ shoe.name }}</h2>
               <p class="mt-1 text-sm text-gray-500">Gündəlik kolleksiya</p>
             </div>
-            <p class="shrink-0 text-lg font-bold text-gray-900">{{ shoe.price }} <span class="text-sm font-medium text-gray-500">{{ shoe.currency }}</span></p>
+            <div class="flex shrink-0 flex-col items-end gap-3">
+              <p class="text-lg font-bold text-gray-900">
+                {{ shoe.price }} <span class="text-sm font-medium text-gray-500">{{ shoe.currency }}</span>
+              </p>
+              <button
+                type="button"
+                class="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                (click)="openShoeDetails(shoe)"
+              >
+                Ətraflı bax
+              </button>
+            </div>
           </div>
         </article>
       }
+    </div>
+  }
+
+  @if (selectedShoe; as shoe) {
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center bg-gray-950/60 p-4"
+      (click)="closeShoeDetails()"
+    >
+      <section
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="shoe-dialog-title"
+        class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl sm:p-8"
+        (click)="$event.stopPropagation()"
+      >
+        <button
+          type="button"
+          aria-label="Modalı bağla"
+          class="absolute right-4 top-4 rounded-full p-2 text-gray-500 transition hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          (click)="closeShoeDetails()"
+        >
+          <span aria-hidden="true" class="text-2xl leading-none">&times;</span>
+        </button>
+
+        <div class="grid gap-6 sm:grid-cols-2 sm:items-center">
+          <div class="flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-gray-50 p-5">
+            <img class="h-full w-full object-contain" [src]="shoe.imageUrl" [alt]="shoe.name" />
+          </div>
+          <div class="pr-6">
+            <p class="text-sm font-semibold uppercase tracking-wider text-indigo-600">Məhsul detalları</p>
+            <h2 id="shoe-dialog-title" class="mt-2 text-2xl font-bold text-gray-900">{{ shoe.name }}</h2>
+            <p class="mt-4 text-2xl font-bold text-gray-900">
+              {{ shoe.price }} <span class="text-base font-medium text-gray-500">{{ shoe.currency }}</span>
+            </p>
+            <p class="mt-4 text-sm text-gray-600">Məhsul kodu: {{ shoe.id }}</p>
+          </div>
+        </div>
+      </section>
     </div>
   }
 </section>

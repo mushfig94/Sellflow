@@ -7,4 +7,6 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   imports: [RouterLink, RouterLinkActive],
   templateUrl: './sidebar.html'
 })
-export class SidebarComponent {}
+export class SidebarComponent {
+  isProductsOpen = false;
+}

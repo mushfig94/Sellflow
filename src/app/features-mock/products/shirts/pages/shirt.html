@@ -1,21 +1,35 @@
 <section class="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-  <header class="mb-8">
-    <p class="text-sm font-semibold uppercase tracking-[0.18em] text-indigo-600">Kolleksiya</p>
-    <h1 class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Köynəklər</h1>
-    <p class="mt-2 text-gray-500">Gündəlik rahatlıq və zövqlü seçimlər.</p>
-  </header>
-
-  @if (isLoading) {
+  <header class="mb-7">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div><h1 class="text-3xl font-bold tracking-tight text-slate-900">Shirts</h1><p class="mt-1 text-sm text-slate-500">Köynək məhsullarını və variantlarını idarə edin</p></div>
+      <button type="button" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-violet-700"><span aria-hidden="true" class="text-lg leading-none">+</span> Yeni məhsul əlavə et</button>
+    </div>
+    @if (!isLoading && !errorMessage) {
+      <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <article class="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"><span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-100 text-2xl">👕</span><div><p class="text-2xl font-bold text-slate-900">{{ shirts.length }}</p><p class="text-sm text-slate-500">Köynək modeli</p></div></article>
+        <article class="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"><span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-2xl">◉</span><div><p class="text-2xl font-bold text-slate-900">{{ totalVariants }}</p><p class="text-sm text-slate-500">Rəng variantı</p></div></article>
+        <article class="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"><span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-2xl">▣</span><div><p class="text-2xl font-bold text-slate-900">{{ totalStock }}</p><p class="text-sm text-slate-500">Ümumi stok</p></div></article>
+        <article class="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"><span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-100 text-2xl">◈</span><div><p class="text-2xl font-bold text-slate-900">{{ colors.length }}</p><p class="text-sm text-slate-500">Mövcud rəng</p></div></article>
+      </div>
+      <div class="mt-5 flex flex-wrap gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+        <label class="flex min-w-48 flex-[1.4] items-center gap-2 rounded-xl border border-slate-200 px-3 text-slate-400"><span aria-hidden="true">⌕</span><input [(ngModel)]="searchTerm" type="search" placeholder="Köynək axtar..." class="w-full border-0 bg-transparent py-2 text-sm text-slate-800 outline-none placeholder:text-slate-400" /></label>
+        <select [(ngModel)]="colorFilter" aria-label="Rəngə görə süzgəc" class="min-w-36 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-600"><option value="">Bütün rənglər</option>@for (color of colors; track color) {<option [value]="color">{{ color }}</option>}</select>
+        <select [(ngModel)]="sizeFilter" aria-label="Ölçüyə görə süzgəc" class="min-w-32 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-600"><option value="">Bütün ölçülər</option>@for (size of sizes; track size) {<option [value]="size">{{ size }}</option>}</select>
+        <select [(ngModel)]="stockFilter" aria-label="Stoka görə süzgəc" class="min-w-40 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm text-slate-600"><option value="all">Bütün məhsullar</option><option value="stock">Stokda olanlar</option></select>
+        <div class="ml-auto flex rounded-xl border border-slate-200 p-1"><button type="button" aria-label="Grid görünüşü" [attr.aria-pressed]="viewMode === 'grid'" (click)="viewMode = 'grid'" [class.bg-violet-600]="viewMode === 'grid'" [class.text-white]="viewMode === 'grid'" class="rounded-lg px-3 py-1.5 text-lg text-slate-500">▦</button><button type="button" aria-label="Siyahı görünüşü" [attr.aria-pressed]="viewMode === 'list'" (click)="viewMode = 'list'" [class.bg-violet-600]="viewMode === 'list'" [class.text-white]="viewMode === 'list'" class="rounded-lg px-3 py-1.5 text-lg text-slate-500">☷</button></div>
+      </div>
+    }
+  </header>  @if (isLoading) {
     <p class="rounded-xl bg-white p-6 text-center text-gray-500 shadow-sm">Məhsullar yüklənir...</p>
   } @else if (errorMessage) {
     <p class="rounded-xl bg-red-50 p-6 text-center text-red-700">{{ errorMessage }}</p>
   } @else if (shirts.length === 0) {
     <p class="rounded-xl bg-white p-6 text-center text-gray-500 shadow-sm">Hazırda məhsul yoxdur.</p>
   } @else {
-    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      @for (shirt of shirts; track shirt.id) {
+    <div [class.grid]="viewMode === 'grid'" [class.grid-cols-1]="viewMode === 'grid'" [class.sm:grid-cols-2]="viewMode === 'grid'" [class.lg:grid-cols-3]="viewMode === 'grid'" [class.xl:grid-cols-4]="viewMode === 'grid'" [class.flex]="viewMode === 'list'" [class.flex-col]="viewMode === 'list'" [class.list-view]="viewMode === 'list'" [class.grid-view]="viewMode === 'grid'" class="shirt-results gap-5">
+      @for (shirt of filteredShirts; track shirt.id) {
         @for (variant of shirt.variants; track variant.id) {
-          <article class="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+          <article class="shirt-card group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg" [class.as-list]="viewMode === 'list'">
             <div class="flex aspect-[4/3] items-center justify-center overflow-hidden bg-gray-50 p-5">
               <img
                 class="h-full w-full object-contain transition duration-300 group-hover:scale-105"
@@ -29,13 +43,121 @@
                 <h2 class="truncate text-base font-semibold text-gray-900">{{ shirt.name }}</h2>
                 <p class="mt-1 text-sm text-gray-500">{{ variant.color }}</p>
               </div>
-              <p class="shrink-0 text-lg font-bold text-gray-900">
-                {{ shirt.price }} <span class="text-sm font-medium text-gray-500">{{ shirt.currency }}</span>
-              </p>
+              <div class="flex shrink-0 flex-col items-end gap-3">
+                <p class="text-lg font-bold text-gray-900">
+                  {{ shirt.price }} <span class="text-sm font-medium text-gray-500">{{ shirt.currency }}</span>
+                </p>
+                <button
+                  type="button"
+                  class="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                  (click)="openShirtDetails(shirt, variant)"
+                >
+                  Ətraflı bax
+                </button>
+              </div>
             </div>
           </article>
         }
       }
+    </div>
+  }
+
+  @if (selectedShirt; as shirt) {
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center bg-gray-950/60 p-3 sm:p-6"
+      (click)="closeShirtDetails()"
+    >
+      <section
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="shirt-dialog-title"
+        class="flex h-[85vh] max-h-[900px] min-h-[420px] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+        (click)="$event.stopPropagation()"
+      >
+        <header class="flex shrink-0 items-start justify-between gap-4 border-b border-gray-100 px-5 py-4 sm:px-8">
+          <div>
+            <h2 id="shirt-dialog-title" class="mt-1 text-2xl font-bold text-gray-900">{{ shirt.name }}</h2>
+            <p class="mt-1 text-xl font-bold text-gray-900">
+              {{ shirt.price }} <span class="text-sm font-medium text-gray-500">{{ shirt.currency }}</span>
+            </p>
+          </div>
+
+          <div class="flex shrink-0 items-center gap-2">
+            <button type="button" aria-label="Səbətə əlavə et" title="Səbətə əlavə et" class="rounded-full p-2 text-gray-700 transition hover:bg-indigo-50 hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <svg aria-hidden="true" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="21" r="1" />
+                <circle cx="20" cy="21" r="1" />
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+              </svg>
+            </button>
+            <button type="button" aria-label="Sevimlilərə əlavə et" title="Sevimlilərə əlavə et" class="rounded-full p-2 text-gray-700 transition hover:bg-rose-50 hover:text-rose-600 focus:outline-none focus:ring-2 focus:ring-rose-500">
+              <svg aria-hidden="true" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg>
+            </button>
+            <button type="button" aria-label="Modalı bağla" class="rounded-full p-2 text-gray-500 transition hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" (click)="closeShirtDetails()">
+              <span aria-hidden="true" class="text-2xl leading-none">&times;</span>
+            </button>
+          </div>
+        </header>
+
+        @if (selectedVariant; as variant) {
+          <div class="grid min-h-0 flex-1 gap-6 overflow-y-auto p-5 sm:grid-cols-2 sm:p-8">
+            <div class="flex min-h-64 items-center justify-center overflow-hidden rounded-xl bg-gray-50 p-6 sm:sticky sm:top-0 sm:aspect-square sm:self-start">
+              <img class="h-full max-h-[52vh] w-full object-contain" [src]="variant.image" [alt]="shirt.name + ' - ' + variant.name" />
+            </div>
+
+            <div class="space-y-7">
+              <section>
+                <h3 class="text-base font-semibold text-gray-900">Rəng seçimi</h3>
+                <p class="mt-1 text-sm text-gray-500">Bir neçə rəng seçə bilərsiniz.</p>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  @for (option of shirt.variants; track option.id) {
+                    <button type="button" class="flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition focus:outline-none focus:ring-2 focus:ring-indigo-500" [class.border-indigo-600]="selectedVariantIds.includes(option.id)" [class.bg-indigo-50]="selectedVariantIds.includes(option.id)" [class.border-gray-200]="!selectedVariantIds.includes(option.id)" [attr.aria-pressed]="selectedVariantIds.includes(option.id)" (click)="toggleVariant(option)">
+                      <span class="h-5 w-5 rounded-full border border-gray-300" [style.backgroundColor]="option.colorHex"></span>{{ option.color }}
+                      @if (selectedVariantIds.includes(option.id)) { <span aria-hidden="true" class="font-bold text-indigo-600">✓</span> }
+                    </button>
+                  }
+                </div>
+              </section>
+
+              <section>
+                <h3 class="text-base font-semibold text-gray-900">Ölçü və miqdar</h3>
+                <p class="mt-1 text-sm text-gray-500">Səbətə əlavə etmək istədiyiniz ölçüləri seçin.</p>
+                <div class="mt-3 space-y-4">
+                  @for (option of shirt.variants; track option.id) {
+                    @if (selectedVariantIds.includes(option.id)) {
+                      <div class="rounded-xl border border-gray-200 p-3">
+                        <div class="mb-2 flex items-center gap-2 text-sm font-semibold text-gray-800"><span class="h-3 w-3 rounded-full" [style.backgroundColor]="option.colorHex"></span>{{ option.color }}</div>
+                        <div class="space-y-2">
+                          @for (size of option.sizes; track size.size) {
+                            @let key = sizeKey(option.id, size.size);
+                            <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-gray-50 px-3 py-2.5">
+                              <label class="flex min-w-24 items-center gap-2" [class.cursor-pointer]="size.stock > 0" [class.opacity-50]="size.stock === 0">
+                                <input type="checkbox" [disabled]="size.stock === 0" [ngModel]="selectedSizes[key]" (ngModelChange)="setSizeSelected(key, $event, size.stock)" class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500" />
+                                <span class="font-medium text-gray-900">Ölçü {{ size.size }}</span>
+                              </label>
+                              @if (size.stock > 0) {
+                                <div class="flex items-center gap-2">
+                                  <span class="text-xs text-gray-500">{{ size.stock }} ədəd stokda</span>
+                                  <label class="sr-only" [for]="'quantity-' + key">{{ size.size }} ölçü üçün miqdar</label>
+                                  <input [id]="'quantity-' + key" type="number" min="1" [max]="size.stock" [disabled]="!selectedSizes[key]" [(ngModel)]="quantities[key]" (ngModelChange)="quantities[key] = $event > size.stock ? size.stock : ($event < 1 ? 1 : $event)" class="w-16 rounded-md border border-gray-200 bg-white px-2 py-1.5 text-center text-sm disabled:bg-gray-100" />
+                                </div>
+                              } @else { <span class="text-xs font-medium text-red-600">Stokda yoxdur</span> }
+                            </div>
+                          }
+                        </div>
+                      </div>
+                    }
+                  }
+                </div>
+              </section>
+              @if (cartMessage) { <p role="status" class="rounded-lg bg-indigo-50 px-3 py-2 text-sm text-indigo-700">{{ cartMessage }}</p> }
+              <button type="button" (click)="addSelectedToCart()" class="w-full rounded-xl bg-indigo-600 px-4 py-3 font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">Səbətə əlavə et ({{ selectedItemCount }})</button>
+            </div>
+          </div>
+        }
+      </section>
     </div>
   }
 </section>

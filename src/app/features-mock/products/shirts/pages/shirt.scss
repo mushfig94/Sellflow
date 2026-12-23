@@ -2,3 +2,48 @@
   display: block;
   width: 100%;
 }
+
+.shirt-results {
+  transition: gap 240ms ease;
+}
+
+.shirt-card {
+  animation: card-appear 280ms ease both;
+}
+
+.shirt-results.list-view .shirt-card,
+.shirt-results.grid-view .shirt-card {
+  animation: view-change 280ms ease both;
+}
+
+.shirt-card.as-list {
+  display: flex;
+  align-items: center;
+  transform-origin: top center;
+}
+
+.shirt-card.as-list > div:first-child {
+  width: 10rem;
+  height: 9rem;
+  flex: 0 0 10rem;
+  aspect-ratio: auto;
+  transition: width 280ms ease, height 280ms ease, flex-basis 280ms ease;
+}
+
+.shirt-card:not(.as-list) > div:first-child {
+  transition: width 280ms ease, height 280ms ease, flex-basis 280ms ease;
+}
+
+@keyframes card-appear {
+  from { opacity: 0.72; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes view-change {
+  from { opacity: 0.8; transform: translateY(5px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shirt-results, .shirt-card, .shirt-card > div:first-child { transition: none; animation: none; }
+}
